@@ -24,6 +24,11 @@ The latest Pinewall base image and template JSON vars store can be downloaded or
 just update
 ```
 
+Rolling back can be done with:
+```sh
+just rollback
+```
+
 ### Custom config
 Custom config is applied to Pinewall at runtime by injecting it into the QEMU VM using paravirtualised EFI variables. This gets picked up by [pinewall-init](https://github.com/alexhaydock/pinewall-init), my terrible custom approximation of `cloud-init`.
 

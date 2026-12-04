@@ -7,8 +7,16 @@ run config_dir='example':
     just qemu {{config_dir}}
 
 # Update Pinewall EFI image on-disk
+upgrade:
+    just update
+
 update:
     ./scripts/update.sh
+
+# Roll back if required
+rollback:
+    cp -fv pinewall-latest_uki_prev.efi pinewall-latest_uki.efi
+    cp -fv pinewall-latest_vars_prev.json pinewall-latest_vars.json
 
 efivars config_dir='example':
     ./scripts/efivars.sh "{{config_dir}}"
