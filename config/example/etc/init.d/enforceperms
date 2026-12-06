@@ -26,6 +26,6 @@ stop() {
 }
 
 depend() {
-        before chrony
+        before chronyd
         before kea-dhcp4
 }
