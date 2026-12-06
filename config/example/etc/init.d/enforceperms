@@ -26,5 +26,6 @@ stop() {
 }
 
 depend() {
+        before chrony
         before kea-dhcp4
 }
