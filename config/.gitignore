@@ -17,7 +17,6 @@
 !example/etc/modules
 !example/etc/conf.d
 !example/etc/conf.d/syslog
-!example/etc/conf.d/unbound-exporter
 !example/etc/conf.d/dropbear
 !example/etc/conf.d/node-exporter
 !example/etc/periodic
