@@ -9,11 +9,8 @@
 !example/etc/corerad
 !example/etc/corerad/config.toml
 !example/etc/resolv.conf
-!example/etc/chrony
-!example/etc/chrony/chrony.conf
 !example/etc/hostname
 !example/etc/init.d
-!example/etc/init.d/lockmodules
 !example/etc/init.d/enforceperms
 !example/etc/init.d/iperf3
 !example/etc/nftables.nft
