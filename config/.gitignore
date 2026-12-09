@@ -20,8 +20,8 @@
 !example/etc/conf.d/dropbear
 !example/etc/conf.d/node-exporter
 !example/etc/periodic
-!example/etc/periodic/daily
-!example/etc/periodic/daily/pinehole
+!example/etc/periodic/15min
+!example/etc/periodic/15min/pinehole
 !example/etc/network
 !example/etc/network/interfaces
 !example/etc/nftables.d
