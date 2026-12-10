@@ -8,6 +8,11 @@ start() {
 
     logger -t enforceperms "Enforcing permissions on first boot"
 
+    # Ensure chap-secrets file for PPP has restrictive perms
+    # otherwise pppd refuses to dial the connection as of
+    # the version in Alpine 3.25+
+    chmod 0600 /etc/ppp/chap-secrets
+
     # Ensure Pinehole companion service for Unbound is executable
     chmod +x /etc/periodic/15min/pinehole
 
