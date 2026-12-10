@@ -4,6 +4,8 @@
 *
 !.gitignore
 !example.env
+# Update this list with:
+#   find example -exec echo '!{}' \; | sort
 !example
 !example/etc
 !example/etc/conf.d
@@ -28,6 +30,10 @@
 !example/etc/periodic
 !example/etc/periodic/15min
 !example/etc/periodic/15min/pinehole
+!example/etc/ppp
+!example/etc/ppp/chap-secrets
+!example/etc/ppp/peers
+!example/etc/ppp/peers/aaisp
 !example/etc/profile.d
 !example/etc/profile.d/timezone.sh
 !example/etc/resolv.conf
