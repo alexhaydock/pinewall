@@ -12,8 +12,8 @@ RELEASE=$(curl -fsSL \
   "https://api.github.com/repos/alexhaydock/pinewall-image/releases/latest")
 
 # Extract asset URLs
-EFI_URL=$(jq -r '.assets[].browser_download_url | select(endswith(".efi"))' <<< "$RELEASE" | head -n1)
-VARS_URL=$(jq -r '.assets[].browser_download_url | select(endswith(".json"))' <<< "$RELEASE" | head -n1)
+EFI_URL=$(jq -r '.assets[].browser_download_url | select(endswith("_uki.efi"))' <<< "$RELEASE" | head -n1)
+VARS_URL=$(jq -r '.assets[].browser_download_url | select(endswith("_vars.json"))' <<< "$RELEASE" | head -n1)
 
 # Download UKI image
 curl -fsSL -o pinewall-latest_uki.efi.download "$EFI_URL"
