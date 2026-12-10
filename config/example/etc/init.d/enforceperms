@@ -28,6 +28,11 @@ stop() {
     echo 'noop'
 }
 
+
+
+# Run before networking so we sort PPPoE perms before
+# trying to start any PPP connections
 depend() {
         before kea-dhcp4
+        before networking
 }
