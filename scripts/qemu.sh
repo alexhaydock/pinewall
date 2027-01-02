@@ -48,17 +48,13 @@ cp -fv "pinewall-${VMSUFFIX}_config.json" "${VARS_TMP}"
 qemu-system-x86_64 \
     -name "pinewall-${VMSUFFIX}" \
     -machine q35,smm=off,vmport=off,accel=kvm \
-    -cpu host \
-    -smp 4 \
+    -cpu host -smp 4 \
     -m 1G \
     -drive if=pflash,format=raw,unit=0,file="${OVMF}",readonly=on \
     -device uefi-vars-x64,jsonfile="${VARS_TMP}" \
-    -object rng-random,filename=/dev/urandom,id=rng0 \
-    -device virtio-rng-pci,rng=rng0 \
     -netdev tap,id=nic1,br="${VMNIC1}",helper=/usr/lib/qemu/qemu-bridge-helper,vhost=on \
     -device virtio-net-pci,netdev=nic1,mac="${MAC1}" \
     -netdev tap,id=nic2,br="${VMNIC2}",helper=/usr/lib/qemu/qemu-bridge-helper,vhost=on \
     -device virtio-net-pci,netdev=nic2,mac="${MAC2}" \
-    -display none \
-    -serial mon:stdio \
+    -display none -serial mon:stdio \
     -kernel pinewall-latest_uki.efi -append console=ttyS0
